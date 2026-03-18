@@ -21,7 +21,7 @@ CREATE TABLE IF NOT EXISTS server_logs
 
 -- 3. Запрос: Топ-5 самых медленных endpoint'ов (по среднему времени ответа)
 -- TODO: напишите SELECT запрос
-select endpoint, round(avg(response_time_ms), 1)
+select endpoint, round(avg(response_time_ms)) -- не совсем понял почему можно не округлять, без округления выглядит некрасиво. Сделал округление до целого
 from server_logs
 group by endpoint
 order by 2 desc
@@ -41,7 +41,7 @@ order by 1;
 select endpoint,
        round(error_count * 100.0 / total_requests, 2) as error_percentage
 from (
-         select endpoint, count(*) as total_requests, count(case when status_code >= 400 then 1 end) as error_count
+         select endpoint, count(*) as total_requests, countIf(status_code >= 400) as error_count
          from server_logs
          group by endpoint) as stats
 order by error_percentage desc;

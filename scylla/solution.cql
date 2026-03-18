@@ -24,8 +24,8 @@ create table if not exists user_by_post
     created_at timestamp,
     username   text,
     post_date  timestamp,
-    primary key ((post_date, topic_id), created_at, post_id, user_id)
-) with clustering order by (created_at desc,  post_id desc, user_id desc);
+    primary key ((post_date, topic_id), created_at, post_id)
+) with clustering order by (created_at desc,  post_id desc); -- убрал user_id т.к. строки и так будут уникальны благодаря post_id
 
 
 select post_id, content, created_at
